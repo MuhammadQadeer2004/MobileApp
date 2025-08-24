@@ -1,16 +1,55 @@
 
 import validationSchema from '@/utils/authSchema';
 import { useRouter } from "expo-router";
+import { createUserWithEmailAndPassword, getAuth } from "firebase/auth";
+import { doc, getFirestore, setDoc, } from 'firebase/firestore';
 import { Formik } from "formik";
 import React from 'react';
-import { Image, ScrollView, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, ScrollView, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import logo from "../../assets/images/dinetimelogo.png";
 import entryIng from "../../assets/images/Frame.png";
-const Signup = () => {
-    const router = useRouter();
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-    const handleSignup = () => { };
+const Signup = () => {
+
+    const router = useRouter();
+    const auth = getAuth();
+    const db = getFirestore();
+
+    const handleGuest = async () => {
+        await AsyncStorage.setItem("isGuest", "true");
+        router.push("/home");
+    };
+    const handleSignup = async (values) => {
+        try {
+            const userCredentials = await createUserWithEmailAndPassword(
+                auth, values.email, values.password
+            )
+            const user = userCredentials.user;
+
+            await setDoc(doc(db, "users", user.uid), {
+                email: values.email,
+                createdAt: new Date()
+            });
+            await AsyncStorage.setItem("userEmail", values.email);
+            await AsyncStorage.setItem("userEmail", "false");
+            router.push("/home")
+        } catch (error) {
+            if (error.code === "auth/email-already-in-use") {
+                Alert.alert(
+                    "Signup Failed",
+                    "This email is address is  alreday in use.Please use a different email", [{ text: "OK" }]
+                );
+            }
+            else {
+                Alert.alert(
+                    "Signup Error",
+                    "An unexpected error occurred.Please try again leater.", [{ text: "OK" }]
+                );
+            }
+        }
+    };
     return (
         <SafeAreaView className={`bg-[#2b2b2b]`}>
             <ScrollView contentContainerStyle={{ height: "100%" }}>
@@ -72,9 +111,9 @@ const Signup = () => {
                             </Text>
                             <TouchableOpacity
                                 className=" flex flex-row mb-4 p-2 justify-center items-center "
-                                onPress={() => router.push("/home")}
+                                onPress={handleGuest}
                             >
-                                <Text className="text-white font-semibold  ">Be a</Text>
+                                <Text className="text-white font-semibold ">Be a</Text>
                                 <Text className="text-xl font-semibold underline text-[#f49b33] ">
                                     {"  "}
                                     Guest User

@@ -1,20 +1,20 @@
-import {carouselImages} from "../store/restaurants";
-import { collection, doc, setDoc } from "firebase/firestore";
-import { db } from "./firebaseConfig";
-// import { date } from "yup";
+// config/bulkUpload.js
 
-const restaurantData = carouselImages;
+import { collection, doc, setDoc } from "firebase/firestore";
+import { slots } from "../store/restaurants"; // <- slots yahan se import ho raha hai
+import { db } from "./firebaseConfig";
+
 const uploadData = async () => {
-    try {
-        for (let i = 0; i < restaurantData.length; i++) {
-            const restaurant = restaurantData[i]
-            const docRef = doc(collection(db, "carousel"), `carousel_${i + 1}`);
-            await setDoc(docRef, restaurant);
-        }
-        console.log("Data uploaded");
+  try {
+    for (let i = 0; i < slots.length; i++) {
+      const slot = slots[i];
+      const docRef = doc(collection(db, "slots"), `slots_${i + 1}`);
+      await setDoc(docRef, slot); // upload to firestore
     }
-    catch (e) {
-        console.log("error upoloaded data", e);
-    }
-}
+    console.log("✅ Slot data uploaded successfully!");
+  } catch (e) {
+    console.log("❌ Error uploading slot data:", e.message);
+  }
+};
+
 export default uploadData;

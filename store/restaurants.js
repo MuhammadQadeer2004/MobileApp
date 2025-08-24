@@ -308,4 +308,5 @@ const slots = [
   },
 ];
 
+
 export { restaurants, carouselImages, slots }; 
