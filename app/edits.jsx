@@ -1,6 +1,4 @@
-// EditProfileScreen.js
-
-//ya code bagar Draganddrop ky code ha 
+// EditProfileScreen.js ,;//ya code bagar Draganddrop ky code ha 
 import React, { useState } from "react";
 import {
     View,

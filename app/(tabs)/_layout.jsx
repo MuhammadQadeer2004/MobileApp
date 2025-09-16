@@ -27,12 +27,15 @@ const TabLayout = () => {
           <Ionicons name="person-sharp" size={24} color={color} />
         ),
       }} />
-      <Tabs.Screen name='setting' options={{
-        title: "setting", tabBarIcon: ({ color }) => (
-          <Ionicons name="settings-outline" size={24} color={color} />
+
+      <Tabs.Screen name='explore' options={{
+        title: "explore", tabBarIcon: ({ color }) => (
+          <Ionicons name="aperture-sharp" size={24} color={color} />
         ),
       }} />
     </Tabs>
+
+
   )
 }
 

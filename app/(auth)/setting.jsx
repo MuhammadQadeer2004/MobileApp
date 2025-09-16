@@ -72,7 +72,8 @@ export default function MyVenue() {
           // className="opacity-5"
             icon="share-alt"
             label="Social Media"
-            onPress={() => router.push("/social")}
+            onPress={() => router.push("/social" )}
+            //  onPress={() => console.log("Invite")}
           />
         </View>
 
